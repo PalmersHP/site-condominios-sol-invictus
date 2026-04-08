@@ -1,0 +1,1153 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Como Reduzir a Conta de Luz do Seu Condomínio — Sol Invictus</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&family=Open+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+  <style>
+    /* ============================================================
+       RESET & BASE
+    ============================================================ */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --roxo:       #5C1281;
+      --roxo-deep:  #3E0E57;
+      --roxo-dark:  #0E0020;
+      --dourado:    #F4C400;
+      --ambar:      #E5A11C;
+      --lilas:      #E9DDF2;
+      --lilas-dark: #D4C0E8;
+      --cinza:      #F5F5F8;
+      --branco:     #FFFFFF;
+      --texto:      #1a1a2e;
+      --texto-sec:  #4a4a6a;
+      --verde-wpp:  #25D366;
+    }
+
+    /* ============================================================
+       PRINT CONFIG — A4 PORTRAIT, SEM MARGENS
+    ============================================================ */
+    @page {
+      size: A4 portrait;
+      margin: 0;
+    }
+
+    @media print {
+      * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+      html, body { margin: 0; padding: 0; background: #fff; }
+      .page { page-break-after: always; break-after: page; }
+      .page:last-child { page-break-after: avoid; break-after: avoid; }
+    }
+
+    /* ============================================================
+       SCREEN PREVIEW
+    ============================================================ */
+    body {
+      font-family: 'Open Sans', sans-serif;
+      background: #2a1040;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      padding: 20px 0 40px;
+    }
+
+    /* ============================================================
+       PAGE WRAPPER — A4 exact
+    ============================================================ */
+    .page {
+      width: 210mm;
+      height: 297mm;
+      background: var(--branco);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 4px 32px rgba(0,0,0,0.35);
+    }
+
+    /* ============================================================
+       TYPOGRAPHY HELPERS
+    ============================================================ */
+    .label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: 'Poppins', sans-serif;
+      font-weight: 700;
+      font-size: 7pt;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      padding: 4px 12px;
+      border-radius: 50px;
+      margin-bottom: 10px;
+    }
+    .label-gold  { background: rgba(244,196,0,.18); color: var(--ambar); }
+    .label-roxo  { background: rgba(92,18,129,.1);  color: var(--roxo); }
+    .label-white { background: rgba(255,255,255,.15); color: rgba(255,255,255,.9); }
+
+    h1 { font-family: 'Poppins', sans-serif; font-weight: 900; line-height: 1.15; }
+    h2 { font-family: 'Poppins', sans-serif; font-weight: 800; line-height: 1.2; }
+    h3 { font-family: 'Poppins', sans-serif; font-weight: 700; line-height: 1.25; }
+    p  { font-family: 'Open Sans', sans-serif; line-height: 1.65; }
+
+    .text-roxo  { color: var(--roxo); }
+    .text-white { color: var(--branco); }
+    .text-gold  { color: var(--dourado); }
+    .text-sec   { color: var(--texto-sec); }
+    .text-muted { color: rgba(255,255,255,.7); }
+
+    /* ============================================================
+       LAYOUT UTILITIES
+    ============================================================ */
+    .flex        { display: flex; }
+    .flex-col    { flex-direction: column; }
+    .flex-1      { flex: 1; }
+    .items-start { align-items: flex-start; }
+    .items-center{ align-items: center; }
+    .gap-4       { gap: 4mm; }
+    .gap-5       { gap: 5mm; }
+    .gap-6       { gap: 6mm; }
+    .grid-2      { display: grid; grid-template-columns: 1fr 1fr; gap: 4mm; }
+    .grid-3      { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 4mm; }
+
+    /* ============================================================
+       PADDING CONTEXTS
+    ============================================================ */
+    .pad-page  { padding: 14mm 16mm; }
+    .pad-sm    { padding: 10mm 14mm; }
+    .pad-inner { padding: 5mm 6mm; }
+
+    /* ============================================================
+       BACKGROUND HELPERS
+    ============================================================ */
+    .bg-roxo   { background: var(--roxo); }
+    .bg-deep   { background: var(--roxo-deep); }
+    .bg-dark   { background: var(--roxo-dark); }
+    .bg-lilas  { background: var(--lilas); }
+    .bg-cinza  { background: var(--cinza); }
+    .bg-white  { background: var(--branco); }
+
+    /* ============================================================
+       CARDS
+    ============================================================ */
+    .card {
+      background: var(--branco);
+      border: 1.5px solid var(--lilas);
+      border-radius: 5mm;
+      padding: 4.5mm 5mm;
+      display: flex;
+      flex-direction: column;
+      gap: 3mm;
+    }
+    .card-icon { font-size: 14pt; line-height: 1; }
+    .card-title {
+      font-family: 'Poppins', sans-serif;
+      font-weight: 700;
+      font-size: 8.5pt;
+      color: var(--roxo);
+      line-height: 1.3;
+    }
+    .card-text {
+      font-size: 7.5pt;
+      color: var(--texto-sec);
+      line-height: 1.55;
+    }
+
+    /* ============================================================
+       BOX HELPERS
+    ============================================================ */
+    .box {
+      border-radius: 5mm;
+      padding: 5mm 6mm;
+    }
+    .box-lilas  { background: var(--lilas); }
+    .box-roxo   { background: var(--roxo);       color: #fff; }
+    .box-deep   { background: var(--roxo-deep);  color: #fff; }
+    .box-dark   { background: var(--roxo-dark);  color: #fff; }
+    .box-border { background: #fff; border: 1.5px solid var(--lilas); }
+
+    /* ============================================================
+       CHECKLIST
+    ============================================================ */
+    .checklist { list-style: none; display: flex; flex-direction: column; gap: 3mm; }
+    .checklist li {
+      display: flex;
+      align-items: flex-start;
+      gap: 3mm;
+      font-size: 8pt;
+      line-height: 1.5;
+      color: var(--texto);
+    }
+    .checklist li::before {
+      content: '✓';
+      min-width: 5mm;
+      height: 5mm;
+      background: var(--dourado);
+      color: var(--roxo-deep);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 6.5pt;
+      font-family: 'Poppins', sans-serif;
+      flex-shrink: 0;
+      margin-top: 0.5mm;
+    }
+    .checklist-white li { color: rgba(255,255,255,.9); }
+
+    /* ============================================================
+       STEPS FLOW
+    ============================================================ */
+    .steps { display: flex; flex-direction: column; }
+    .step  { display: flex; gap: 4mm; align-items: flex-start; position: relative; }
+    .step:not(:last-child)::after {
+      content: '';
+      position: absolute;
+      left: 4mm;
+      top: 9mm;
+      width: 1.5px;
+      height: calc(100% - 2mm);
+      background: linear-gradient(to bottom, var(--dourado), var(--lilas));
+    }
+    .step-num {
+      min-width: 8.5mm;
+      height: 8.5mm;
+      background: linear-gradient(135deg, var(--dourado), var(--ambar));
+      color: var(--roxo-deep);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Poppins', sans-serif;
+      font-weight: 800;
+      font-size: 8pt;
+      flex-shrink: 0;
+      z-index: 1;
+    }
+    .step-body { padding-bottom: 5mm; }
+    .step-title {
+      font-family: 'Poppins', sans-serif;
+      font-weight: 700;
+      font-size: 8.5pt;
+      color: var(--roxo);
+      margin-bottom: 1.5mm;
+    }
+    .step-text { font-size: 7.5pt; color: var(--texto-sec); line-height: 1.5; }
+
+    /* ============================================================
+       COMPARE TABLE
+    ============================================================ */
+    .compare { display: grid; grid-template-columns: 1fr 1fr; border-radius: 5mm; overflow: hidden; border: 1.5px solid var(--lilas); }
+    .compare-head {
+      font-family: 'Poppins', sans-serif;
+      font-weight: 700;
+      font-size: 8pt;
+      padding: 3.5mm 5mm;
+      text-align: center;
+      letter-spacing: .3px;
+    }
+    .compare-head-left  { background: rgba(92,18,129,.08); color: var(--roxo-deep); border-right: 1.5px solid var(--lilas); border-bottom: 1.5px solid var(--lilas); }
+    .compare-head-right { background: var(--roxo); color: #fff; border-bottom: 1.5px solid var(--roxo); }
+    .compare-col-left  { border-right: 1.5px solid var(--lilas); padding: 2.5mm 4mm; background: #faf8fc; }
+    .compare-col-right { padding: 2.5mm 4mm; }
+    .compare-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 2mm;
+      font-size: 7.5pt;
+      line-height: 1.4;
+      padding: 2mm 0;
+      border-bottom: 1px solid rgba(92,18,129,.06);
+      color: var(--texto-sec);
+    }
+    .compare-row:last-child { border-bottom: none; }
+
+    /* ============================================================
+       ECONOMY CARDS
+    ============================================================ */
+    .eco-card { background: #fff; border: 1.5px solid var(--lilas); border-radius: 5mm; overflow: hidden; }
+    .eco-header {
+      background: var(--roxo);
+      padding: 2.5mm 5mm;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .eco-type  { font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 6.5pt; color: rgba(255,255,255,.8); letter-spacing: 1px; text-transform: uppercase; }
+    .eco-badge { font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 6pt; background: var(--dourado); color: var(--roxo-deep); padding: 1.5mm 3mm; border-radius: 50px; }
+    .eco-body  { padding: 3.5mm 5mm; }
+    .eco-name  { font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 8.5pt; color: var(--roxo); }
+    .eco-sub   { font-size: 6.5pt; color: var(--texto-sec); margin-bottom: 3mm; }
+    .eco-row   { display: flex; justify-content: space-between; align-items: center; font-size: 7.5pt; padding: 1.5mm 0; }
+    .eco-row-label { color: var(--texto-sec); }
+    .eco-row-val { font-family: 'Poppins', sans-serif; font-weight: 600; color: var(--roxo); }
+    .eco-row-val.strike { text-decoration: line-through; color: #bbb; font-weight: 400; }
+    .eco-anual {
+      margin-top: 3mm;
+      background: var(--lilas);
+      border-radius: 3mm;
+      padding: 3mm 4mm;
+      text-align: center;
+    }
+    .eco-anual-lbl { font-size: 6.5pt; color: var(--roxo); }
+    .eco-anual-val { font-family: 'Poppins', sans-serif; font-weight: 900; font-size: 16pt; color: var(--dourado); line-height: 1.1; }
+    .eco-anual-sub { font-size: 6.5pt; color: var(--texto-sec); }
+
+    /* ============================================================
+       CHIPS / SELOS
+    ============================================================ */
+    .chips { display: flex; flex-wrap: wrap; gap: 3mm; margin: 4mm 0; }
+    .chip {
+      font-family: 'Poppins', sans-serif;
+      font-weight: 600;
+      font-size: 7pt;
+      padding: 2.5mm 5mm;
+      border-radius: 50px;
+    }
+    .chip-gold  { background: var(--dourado); color: var(--roxo-deep); }
+    .chip-lilas { background: var(--lilas); color: var(--roxo); }
+    .chip-outline { border: 1.5px solid rgba(255,255,255,.4); color: rgba(255,255,255,.88); }
+
+    /* ============================================================
+       HIGHLIGHT / QUOTE BOX
+    ============================================================ */
+    .highlight {
+      font-family: 'Poppins', sans-serif;
+      font-weight: 700;
+      font-size: 9pt;
+      color: var(--roxo);
+      line-height: 1.4;
+      padding: 4mm 0;
+      border-top: 2px solid var(--lilas);
+      margin-top: 3mm;
+    }
+    .highlight-white {
+      font-family: 'Poppins', sans-serif;
+      font-weight: 700;
+      font-size: 9pt;
+      color: rgba(255,255,255,.95);
+      line-height: 1.4;
+    }
+
+    /* ============================================================
+       IMPACT BOX
+    ============================================================ */
+    .impact {
+      background: var(--roxo);
+      border-radius: 5mm;
+      padding: 5mm 6mm;
+      color: #fff;
+    }
+    .impact p {
+      font-family: 'Poppins', sans-serif;
+      font-weight: 700;
+      font-size: 9pt;
+      line-height: 1.45;
+    }
+    .impact p em { font-style: normal; color: var(--dourado); }
+
+    /* ============================================================
+       PAGE FOOTER STRIP
+    ============================================================ */
+    .page-foot {
+      margin-top: auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 3mm 14mm 3.5mm;
+      border-top: 1px solid rgba(92,18,129,.12);
+    }
+    .page-foot-text { font-size: 6.5pt; color: #aaa; font-family: 'Open Sans', sans-serif; }
+    .page-num {
+      font-family: 'Poppins', sans-serif;
+      font-weight: 700;
+      font-size: 7pt;
+      color: var(--roxo);
+      background: var(--lilas);
+      padding: 1.5mm 4mm;
+      border-radius: 50px;
+    }
+    .page-foot-dark { border-top: 1px solid rgba(255,255,255,.12); }
+    .page-foot-dark .page-foot-text { color: rgba(255,255,255,.3); }
+    .page-foot-dark .page-num { background: rgba(255,255,255,.12); color: rgba(255,255,255,.7); }
+
+    /* ============================================================
+       DIVIDER BAR
+    ============================================================ */
+    .bar-gold { width: 100%; height: 3px; background: linear-gradient(90deg, var(--roxo), var(--dourado), var(--roxo)); flex-shrink: 0; }
+
+    /* ============================================================
+       SECTION LABEL (inside pages)
+    ============================================================ */
+    .sec-label {
+      font-family: 'Poppins', sans-serif;
+      font-weight: 700;
+      font-size: 7pt;
+      color: var(--ambar);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      gap: 3mm;
+      margin-bottom: 3.5mm;
+    }
+    .sec-label::before { content: ''; width: 6mm; height: 2.5px; background: var(--dourado); border-radius: 2px; flex-shrink: 0; }
+    .sec-label-roxo { color: var(--roxo); }
+    .sec-label-roxo::before { background: var(--roxo); }
+    .sec-label-white { color: rgba(255,255,255,.75); }
+    .sec-label-white::before { background: var(--dourado); }
+
+    /* ============================================================
+       BTN
+    ============================================================ */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 3mm;
+      font-family: 'Poppins', sans-serif;
+      font-weight: 800;
+      font-size: 9pt;
+      padding: 4mm 8mm;
+      border-radius: 50px;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      letter-spacing: .3px;
+    }
+    .btn-wpp  { background: linear-gradient(135deg, #25D366, #128C7E); color: #fff; }
+    .btn-gold { background: linear-gradient(135deg, var(--dourado), var(--ambar)); color: var(--roxo-deep); }
+    .btn-outline { border: 2px solid rgba(255,255,255,.45); color: rgba(255,255,255,.9); background: transparent; }
+
+    /* ============================================================
+       GEOMETRIC TEXTURE (decorative)
+    ============================================================ */
+    .geo-texture::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        repeating-linear-gradient(0deg,   transparent, transparent 9mm, rgba(255,255,255,.025) 9mm, rgba(255,255,255,.025) 9.2mm),
+        repeating-linear-gradient(90deg,  transparent, transparent 9mm, rgba(255,255,255,.025) 9mm, rgba(255,255,255,.025) 9.2mm);
+      pointer-events: none;
+      z-index: 0;
+    }
+    .geo-texture > * { position: relative; z-index: 1; }
+
+    /* ============================================================
+       CAPA GRADIENT
+    ============================================================ */
+    .bg-capa {
+      background: linear-gradient(150deg, var(--roxo) 0%, var(--roxo-deep) 55%, var(--roxo-dark) 100%);
+    }
+    .bg-final {
+      background: linear-gradient(150deg, var(--roxo) 0%, var(--roxo-deep) 60%, var(--roxo-dark) 100%);
+    }
+
+    /* ============================================================
+       SEPARATOR LINE
+    ============================================================ */
+    .sep { width: 100%; height: 1px; background: rgba(92,18,129,.12); margin: 4mm 0; }
+    .sep-white { width: 100%; height: 1px; background: rgba(255,255,255,.15); margin: 4mm 0; }
+
+    /* ============================================================
+       TRUST STRIP
+    ============================================================ */
+    .trust-strip {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 2mm 6mm;
+    }
+    .trust-item {
+      font-family: 'Poppins', sans-serif;
+      font-weight: 600;
+      font-size: 6.5pt;
+      color: rgba(255,255,255,.5);
+      display: flex;
+      align-items: center;
+      gap: 2mm;
+    }
+    .trust-item::before { content: '•'; color: var(--dourado); }
+    .trust-item:first-child::before { display: none; }
+
+    /* ============================================================
+       LOGO COMPONENT
+    ============================================================ */
+    .logo-block { display: flex; align-items: center; gap: 3mm; }
+    .logo-sun {
+      width: 9mm; height: 9mm;
+      background: linear-gradient(135deg, var(--dourado), var(--ambar));
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 12pt;
+      flex-shrink: 0;
+    }
+    .logo-name  { font-family: 'Poppins', sans-serif; font-weight: 900; font-size: 11pt; color: #fff; letter-spacing: .5px; }
+    .logo-sub   { font-size: 6.5pt; color: rgba(255,255,255,.5); font-weight: 400; display: block; }
+
+    /* ============================================================
+       INTRO COLUMN
+    ============================================================ */
+    .two-col   { display: grid; grid-template-columns: 1fr 1fr; gap: 7mm; }
+    .three-col { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 5mm; }
+    .col-left  { display: flex; flex-direction: column; gap: 4mm; }
+    .col-right { display: flex; flex-direction: column; gap: 4mm; }
+
+  </style>
+</head>
+<body>
+
+<!-- ============================================================
+     PÁGINA 01 — CAPA
+============================================================ -->
+<div class="page bg-capa geo-texture">
+  <div style="padding: 12mm 16mm 0; display:flex; flex-direction:column; flex:1;">
+
+    <!-- Logo -->
+    <div class="logo-block" style="margin-bottom:10mm;">
+      <div class="logo-sun">☀️</div>
+      <div>
+        <span class="logo-name">Sol Invictus</span>
+        <span class="logo-sub">Cooperativa de energia solar</span>
+      </div>
+    </div>
+
+    <!-- Label -->
+    <div class="label label-gold" style="margin-bottom:6mm;">Guia exclusivo para síndicos e administradoras</div>
+
+    <!-- Headline -->
+    <h1 style="font-size:28pt; color:#fff; margin-bottom:6mm; max-width:150mm; line-height:1.1;">
+      Como reduzir a <span style="color:var(--dourado);">conta de luz</span><br>
+      do seu condomínio
+    </h1>
+
+    <!-- Sub-headline -->
+    <p style="font-size:14pt; font-family:'Poppins',sans-serif; font-weight:500; color:rgba(255,255,255,.78); margin-bottom:8mm; line-height:1.3;">
+      Sem obras, sem instalação e sem complicação.
+    </p>
+
+    <!-- Desc -->
+    <p style="font-size:9pt; color:rgba(255,255,255,.68); line-height:1.6; max-width:140mm; margin-bottom:8mm;">
+      Um guia prático para síndicos, administradoras e gestores que querem entender como buscar economia na conta de energia do condomínio com mais simplicidade, segurança e clareza.
+    </p>
+
+    <!-- Chips -->
+    <div class="chips" style="margin-bottom:10mm;">
+      <span class="chip chip-outline">✓ Sem instalação</span>
+      <span class="chip chip-outline">✓ Sem obra no imóvel</span>
+      <span class="chip chip-outline">✓ Economia por créditos</span>
+      <span class="chip chip-outline">✓ Regulamentado pela ANEEL</span>
+    </div>
+
+    <!-- CTA hint box -->
+    <div style="background:rgba(244,196,0,.12); border:1px solid rgba(244,196,0,.35); border-radius:4mm; padding:4mm 6mm; display:flex; align-items:center; gap:4mm; max-width:150mm; margin-bottom:auto;">
+      <span style="font-size:14pt;">👇</span>
+      <p style="font-size:8pt; font-family:'Poppins',sans-serif; font-weight:500; color:rgba(255,255,255,.82); line-height:1.4;">
+        Veja no final como solicitar uma análise gratuita pelo WhatsApp ou preencher o formulário oficial.
+      </p>
+    </div>
+
+  </div>
+
+  <div class="bar-gold" style="margin-top:8mm;"></div>
+  <div class="page-foot page-foot-dark">
+    <span class="page-foot-text">Sol Invictus · Guia para Condomínios</span>
+    <span class="page-num">01</span>
+  </div>
+</div>
+
+
+<!-- ============================================================
+     PÁGINA 02 — APRESENTAÇÃO
+============================================================ -->
+<div class="page">
+  <div class="pad-page flex flex-col flex-1">
+
+    <div class="sec-label">Guia para Condomínios</div>
+
+    <h2 style="font-size:17pt; color:var(--roxo); margin-bottom:5mm; max-width:160mm;">
+      Se a conta de luz do condomínio pesa no caixa, este guia foi feito para você.
+    </h2>
+
+    <p style="font-size:9pt; color:var(--texto-sec); margin-bottom:4mm; line-height:1.65; max-width:170mm;">
+      A conta de luz das áreas comuns está entre os custos fixos que mais pressionam o orçamento de muitos condomínios. Elevadores, portaria, iluminação, bombas e outros consumos recorrentes fazem com que a despesa com energia pese mês após mês — e, em muitos casos, sem que o síndico veja uma saída simples, segura e viável para reduzir esse valor.
+    </p>
+    <p style="font-size:9pt; color:var(--texto-sec); margin-bottom:6mm; line-height:1.65; max-width:170mm;">
+      Este guia foi criado justamente para mostrar, de forma clara e objetiva, como funciona uma alternativa que permite buscar economia na conta de energia do condomínio <strong style="color:var(--texto);">sem obras, sem instalação no imóvel e sem complicação operacional.</strong>
+    </p>
+
+    <div class="box box-lilas" style="max-width:170mm;">
+      <p style="font-family:'Poppins',sans-serif; font-weight:700; font-size:9pt; color:var(--roxo); margin-bottom:4mm;">Neste guia, você vai entender:</p>
+      <ul class="checklist">
+        <li>Por que a conta de energia do condomínio pesa tanto no orçamento</li>
+        <li>Como funciona a economia por créditos de energia solar compartilhada</li>
+        <li>Quais são os principais benefícios para síndicos e condôminos</li>
+        <li>Por que essa solução é mais simples do que uma obra ou instalação própria</li>
+        <li>Exemplos práticos de economia anual por perfil de condomínio</li>
+        <li>Como avaliar se o seu condomínio pode se encaixar no modelo</li>
+      </ul>
+    </div>
+
+    <p class="highlight" style="margin-top:auto;">O primeiro passo para economizar com clareza é entender como o modelo funciona.</p>
+
+  </div>
+  <div class="bar-gold"></div>
+  <div class="page-foot">
+    <span class="page-foot-text">Sol Invictus · Guia para Condomínios</span>
+    <span class="page-num">02</span>
+  </div>
+</div>
+
+
+<!-- ============================================================
+     PÁGINA 03 — O PROBLEMA
+============================================================ -->
+<div class="page" style="background:var(--cinza);">
+  <div class="pad-page flex flex-col flex-1">
+
+    <div class="sec-label sec-label-roxo">A realidade dos condomínios</div>
+
+    <h2 style="font-size:16pt; color:var(--roxo); margin-bottom:3mm; max-width:170mm;">
+      A conta de energia do condomínio pesa mais do que parece.
+    </h2>
+    <p style="font-size:8.5pt; color:var(--texto-sec); margin-bottom:5mm; line-height:1.6; max-width:170mm;">
+      Elevadores, portaria, iluminação, bombas e áreas comuns transformam a energia elétrica em um dos custos fixos mais sensíveis da gestão condominial — e esse custo cresce todo ano.
+    </p>
+
+    <p style="font-size:8.5pt; color:var(--texto-sec); margin-bottom:4mm; line-height:1.65; max-width:170mm;">
+      Em muitos condomínios, a conta de energia é tratada como mais uma despesa inevitável da operação. Mas, na prática, ela se tornou um dos custos fixos que mais pressionam o orçamento mensal. O problema não está apenas no valor da fatura: está no efeito acumulado que esse gasto provoca sobre o caixa, a previsibilidade financeira e a capacidade de gestão do síndico.
+    </p>
+
+    <div class="impact" style="margin-bottom:5mm; max-width:170mm;">
+      <p>O que parece apenas "mais uma conta" pode representar <em>milhares de reais por ano</em> saindo do caixa do condomínio.</p>
+    </div>
+
+    <div class="grid-2" style="max-width:170mm;">
+      <div class="card">
+        <div class="card-icon">📈</div>
+        <div class="card-title">Tarifas que nunca param de subir</div>
+        <div class="card-text">Reajustes anuais, bandeiras tarifárias e encargos fazem a conta crescer sem que o condomínio tenha controle sobre isso.</div>
+      </div>
+      <div class="card">
+        <div class="card-icon">💸</div>
+        <div class="card-title">Dinheiro do caixa indo embora</div>
+        <div class="card-text">Quando a energia pesa demais, o condomínio perde fôlego para obras, manutenção preventiva e fundo de reserva.</div>
+      </div>
+      <div class="card">
+        <div class="card-icon">🏗️</div>
+        <div class="card-title">Soluções que exigem obra e investimento</div>
+        <div class="card-text">Para muitos síndicos, a energia solar tradicional parece inviável: obra, laudo estrutural, investimento alto e retorno demorado.</div>
+      </div>
+      <div class="card">
+        <div class="card-icon">📋</div>
+        <div class="card-title">Burocracia que trava a decisão</div>
+        <div class="card-text">O síndico precisa de uma solução simples de aprovar, sem gerar dívida, sem comprometer o fundo de reserva.</div>
+      </div>
+    </div>
+
+    <p class="highlight" style="margin-top:auto;">O problema não é só o valor da fatura. É continuar tratando esse custo como inevitável.</p>
+
+  </div>
+  <div class="bar-gold"></div>
+  <div class="page-foot">
+    <span class="page-foot-text">Sol Invictus · Guia para Condomínios</span>
+    <span class="page-num">03</span>
+  </div>
+</div>
+
+
+<!-- ============================================================
+     PÁGINA 04 — O DESAFIO DA DECISÃO
+============================================================ -->
+<div class="page">
+  <div class="pad-page flex flex-col flex-1">
+
+    <div class="sec-label">O desafio da decisão</div>
+
+    <h2 style="font-size:15pt; color:var(--roxo); margin-bottom:3mm; max-width:170mm;">
+      O problema não é querer economizar. É achar que isso exige obra, investimento e dor de cabeça.
+    </h2>
+    <p style="font-size:8.5pt; color:var(--texto-sec); margin-bottom:5mm; line-height:1.6; max-width:170mm;">
+      Muitos síndicos não deixam de buscar economia por falta de interesse — eles travam porque a solução tradicional parece exigir esforço demais. Obra no telhado, laudo estrutural, aprovação em assembleia, investimento alto. É aí que a maioria para.
+    </p>
+
+    <div class="compare" style="max-width:170mm; margin-bottom:5mm;">
+      <div class="compare-head compare-head-left">Modelo Tradicional</div>
+      <div class="compare-head compare-head-right">Alternativa Sol Invictus</div>
+      <div class="compare-col-left">
+        <div class="compare-row"><span>❌</span> Exige placas no telhado ou área disponível</div>
+        <div class="compare-row"><span>❌</span> Envolve laudo estrutural e obra no imóvel</div>
+        <div class="compare-row"><span>❌</span> Gera mais resistência em assembleia</div>
+        <div class="compare-row"><span>❌</span> Exige investimento inicial ou financiamento</div>
+        <div class="compare-row"><span>❌</span> Retorno do investimento a longo prazo</div>
+        <div class="compare-row"><span>❌</span> Processo pesado e burocrático</div>
+      </div>
+      <div class="compare-col-right">
+        <div class="compare-row"><span>✅</span> Não exige placas nem estrutura no imóvel</div>
+        <div class="compare-row"><span>✅</span> Dispensa obra e laudo estrutural</div>
+        <div class="compare-row"><span>✅</span> Fácil de apresentar e aprovar em assembleia</div>
+        <div class="compare-row"><span>✅</span> Sem taxa de adesão nem investimento inicial</div>
+        <div class="compare-row"><span>✅</span> Economia aparece na fatura sem obra própria</div>
+        <div class="compare-row"><span>✅</span> Adesão digital, rápida e sem deslocamento</div>
+      </div>
+    </div>
+
+    <div class="impact" style="max-width:170mm;">
+      <p>Para a realidade de um condomínio, a melhor solução nem sempre é a mais "completa" no papel — e sim a <em>mais fácil de aprovar, implementar e sustentar.</em></p>
+    </div>
+
+    <p class="highlight" style="margin-top:auto;">Quando a economia deixa de depender de obra, a decisão fica muito mais leve.</p>
+
+  </div>
+  <div class="bar-gold"></div>
+  <div class="page-foot">
+    <span class="page-foot-text">Sol Invictus · Guia para Condomínios</span>
+    <span class="page-num">04</span>
+  </div>
+</div>
+
+
+<!-- ============================================================
+     PÁGINA 05 — COMO FUNCIONA
+============================================================ -->
+<div class="page" style="background:var(--cinza);">
+  <div class="pad-page flex flex-col flex-1">
+
+    <div class="sec-label sec-label-roxo">Como o modelo funciona</div>
+
+    <h2 style="font-size:15pt; color:var(--roxo); margin-bottom:3mm; max-width:170mm;">
+      A economia chega à conta do condomínio sem placas, sem obra e sem complicação operacional.
+    </h2>
+    <p style="font-size:8.5pt; color:var(--texto-sec); margin-bottom:6mm; line-height:1.6; max-width:170mm;">
+      Em vez de instalar um sistema próprio, a Sol Invictus opera usinas solares em Goiás, transforma essa geração em créditos e aloca esses créditos diretamente na unidade consumidora do condomínio. O condomínio não precisa instalar nada, fazer obra ou gerenciar manutenção.
+    </p>
+
+    <div class="two-col" style="max-width:170mm;">
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-body">
+            <div class="step-title">⚡ A Sol Invictus gera energia</div>
+            <div class="step-text">Usinas solares em operação em Goiás produzem energia limpa e renovável em larga escala, sem necessidade de estrutura no imóvel do condomínio.</div>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <div class="step-body">
+            <div class="step-title">🔌 A energia entra na rede</div>
+            <div class="step-text">A energia gerada é injetada na rede da distribuidora local e convertida em créditos de compensação dentro do SCEE — Sistema de Compensação de Energia Elétrica.</div>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <div class="step-body">
+            <div class="step-title">🏢 Os créditos vão para o condomínio</div>
+            <div class="step-text">Os créditos são alocados diretamente na unidade consumidora do condomínio. O processo é automático após a ativação.</div>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">4</div>
+          <div class="step-body" style="padding-bottom:0;">
+            <div class="step-title">💰 A economia aparece na fatura</div>
+            <div class="step-text">A redução entra automaticamente na conta de luz do condomínio, mês após mês, sem ação extra após a adesão.</div>
+          </div>
+        </div>
+      </div>
+
+      <div style="display:flex; flex-direction:column; gap:4mm;">
+        <div class="box box-lilas">
+          <p style="font-family:'Poppins',sans-serif; font-weight:700; font-size:8pt; color:var(--roxo); margin-bottom:3mm;">Na prática, o síndico só precisa:</p>
+          <ul class="checklist">
+            <li>Preencher o formulário online</li>
+            <li>Enviar os dados e a última fatura</li>
+            <li>Aguardar a validação e ativação</li>
+            <li>A economia passa a aparecer na fatura</li>
+          </ul>
+        </div>
+        <div class="box box-roxo" style="margin-top:auto;">
+          <p style="font-family:'Poppins',sans-serif; font-weight:700; font-size:8pt; color:#fff; margin-bottom:2mm;">⏱ Processo digital</p>
+          <p style="font-size:7.5pt; color:rgba(255,255,255,.82); line-height:1.5;">Adesão em menos de 5 minutos, sem deslocamento, com acompanhamento do consultor até a ativação dos créditos.</p>
+        </div>
+      </div>
+    </div>
+
+    <p class="highlight" style="margin-top:auto;">Quando o processo é simples de entender, fica muito mais fácil apresentar a proposta em assembleia.</p>
+
+  </div>
+  <div class="bar-gold"></div>
+  <div class="page-foot">
+    <span class="page-foot-text">Sol Invictus · Guia para Condomínios</span>
+    <span class="page-num">05</span>
+  </div>
+</div>
+
+
+<!-- ============================================================
+     PÁGINA 06 — BENEFÍCIOS
+============================================================ -->
+<div class="page">
+  <div class="pad-page flex flex-col flex-1">
+
+    <div class="sec-label">Por que isso faz sentido</div>
+
+    <h2 style="font-size:15pt; color:var(--roxo); margin-bottom:3mm; max-width:170mm;">
+      Mais do que economia: uma decisão mais leve, segura e inteligente para o condomínio.
+    </h2>
+    <p style="font-size:8.5pt; color:var(--texto-sec); margin-bottom:5mm; line-height:1.6; max-width:170mm;">
+      Com a Sol Invictus, o condomínio pode buscar economia recorrente na fatura sem obra, sem taxa de adesão, sem fidelidade contratual e com processo digital em menos de 5 minutos.
+    </p>
+
+    <div class="three-col" style="max-width:178mm;">
+      <div class="card">
+        <div class="card-icon">📉</div>
+        <div class="card-title">Redução recorrente de custo fixo</div>
+        <div class="card-text">A economia aparece todo mês na fatura, abrindo espaço para manutenção, obras e fundo de reserva.</div>
+      </div>
+      <div class="card">
+        <div class="card-icon">🚫</div>
+        <div class="card-title">Sem investimento inicial</div>
+        <div class="card-text">Sem taxa de adesão, sem instalação e sem manutenção local. A barreira de entrada é zero.</div>
+      </div>
+      <div class="card">
+        <div class="card-icon">🗳️</div>
+        <div class="card-title">Mais fácil de aprovar em assembleia</div>
+        <div class="card-text">Sem obra, sem dívida e sem impacto no fundo de reserva — proposta muito mais simples de apresentar.</div>
+      </div>
+      <div class="card">
+        <div class="card-icon">🌱</div>
+        <div class="card-title">Energia limpa como diferencial</div>
+        <div class="card-text">O condomínio passa a consumir energia renovável, fortalecendo modernidade e responsabilidade ambiental.</div>
+      </div>
+      <div class="card">
+        <div class="card-icon">📱</div>
+        <div class="card-title">Gestão digital e simples</div>
+        <div class="card-text">Processo 100% digital, com acompanhamento do consultor da adesão até a ativação dos créditos.</div>
+      </div>
+      <div class="card">
+        <div class="card-icon">🔓</div>
+        <div class="card-title">Sem fidelidade contratual</div>
+        <div class="card-text">O condomínio não fica preso. A solução deve fazer sentido continuamente — sem contrato de longo prazo obrigatório.</div>
+      </div>
+    </div>
+
+    <p class="highlight" style="margin-top:auto;">Quando a conta cai e a gestão respira, o condomínio inteiro sente a diferença.</p>
+
+  </div>
+  <div class="bar-gold"></div>
+  <div class="page-foot">
+    <span class="page-foot-text">Sol Invictus · Guia para Condomínios</span>
+    <span class="page-num">06</span>
+  </div>
+</div>
+
+
+<!-- ============================================================
+     PÁGINA 07 — EXEMPLOS FINANCEIROS
+============================================================ -->
+<div class="page" style="background:var(--cinza);">
+  <div class="pad-page flex flex-col flex-1">
+
+    <div class="sec-label sec-label-roxo">Quanto isso pode representar no caixa</div>
+
+    <h2 style="font-size:14.5pt; color:var(--roxo); margin-bottom:2mm; max-width:170mm;">
+      Quanto maior a conta de energia, maior o impacto da economia no caixa do condomínio.
+    </h2>
+    <p style="font-size:8pt; color:var(--texto-sec); margin-bottom:5mm; line-height:1.55; max-width:170mm;">
+      Projeções ilustrativas com base em 20% de economia. O resultado real pode variar entre 17% e 25%, conforme perfil de consumo, distribuidora e bandeira tarifária vigente.
+    </p>
+
+    <div class="three-col" style="max-width:178mm; margin-bottom:4mm;">
+      <!-- Card 1 -->
+      <div class="eco-card">
+        <div class="eco-header">
+          <span class="eco-type">Residencial</span>
+          <span class="eco-badge">Mais comum</span>
+        </div>
+        <div class="eco-body">
+          <div class="eco-name">Médio porte</div>
+          <div class="eco-sub">20 a 60 unidades</div>
+          <div class="eco-row"><span class="eco-row-label">Fatura atual</span><span class="eco-row-val strike">R$ 3.000/mês</span></div>
+          <div class="eco-row"><span class="eco-row-label">Com Sol Invictus</span><span class="eco-row-val">R$ 2.400/mês</span></div>
+          <div class="eco-anual">
+            <div class="eco-anual-lbl">Economia estimada ao ano</div>
+            <div class="eco-anual-val">R$ 7.200</div>
+            <div class="eco-anual-sub">no caixa do condomínio</div>
+          </div>
+        </div>
+      </div>
+      <!-- Card 2 -->
+      <div class="eco-card">
+        <div class="eco-header">
+          <span class="eco-type">Residencial</span>
+        </div>
+        <div class="eco-body">
+          <div class="eco-name">Grande porte</div>
+          <div class="eco-sub">60 a 200 unidades</div>
+          <div class="eco-row"><span class="eco-row-label">Fatura atual</span><span class="eco-row-val strike">R$ 6.000/mês</span></div>
+          <div class="eco-row"><span class="eco-row-label">Com Sol Invictus</span><span class="eco-row-val">R$ 4.800/mês</span></div>
+          <div class="eco-anual">
+            <div class="eco-anual-lbl">Economia estimada ao ano</div>
+            <div class="eco-anual-val">R$ 14.400</div>
+            <div class="eco-anual-sub">no caixa do condomínio</div>
+          </div>
+        </div>
+      </div>
+      <!-- Card 3 -->
+      <div class="eco-card">
+        <div class="eco-header">
+          <span class="eco-type">Horizontal</span>
+        </div>
+        <div class="eco-body">
+          <div class="eco-name">Condomínio fechado</div>
+          <div class="eco-sub">100 a 300 unidades</div>
+          <div class="eco-row"><span class="eco-row-label">Fatura atual</span><span class="eco-row-val strike">R$ 10.000/mês</span></div>
+          <div class="eco-row"><span class="eco-row-label">Com Sol Invictus</span><span class="eco-row-val">R$ 8.000/mês</span></div>
+          <div class="eco-anual">
+            <div class="eco-anual-lbl">Economia estimada ao ano</div>
+            <div class="eco-anual-val">R$ 24.000</div>
+            <div class="eco-anual-sub">no caixa do condomínio</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="box box-border" style="max-width:178mm; margin-bottom:4mm;">
+      <p style="font-size:7pt; color:var(--texto-sec); line-height:1.5;">ⓘ Valores estimados com base em 20% de economia. O resultado real pode variar entre 17% e 25%, conforme perfil de consumo, distribuidora e bandeira tarifária vigente. Os valores apresentados são exemplos ilustrativos e não constituem garantia de resultado.</p>
+    </div>
+
+    <div class="impact" style="max-width:178mm;">
+      <p>Quando o síndico visualiza a economia em 12 meses, a proposta deixa de ser "interessante" e passa a ser <em>financeiramente relevante.</em></p>
+    </div>
+
+  </div>
+  <div class="bar-gold"></div>
+  <div class="page-foot">
+    <span class="page-foot-text">Sol Invictus · Guia para Condomínios</span>
+    <span class="page-num">07</span>
+  </div>
+</div>
+
+
+<!-- ============================================================
+     PÁGINA 08 — SEGURANÇA NA DECISÃO
+============================================================ -->
+<div class="page">
+  <div class="pad-page flex flex-col flex-1">
+
+    <div class="sec-label">Segurança na decisão</div>
+
+    <h2 style="font-size:15pt; color:var(--roxo); margin-bottom:3mm; max-width:170mm;">
+      Quando a solução é simples, sem obra e com base regulatória clara, a decisão fica muito mais segura.
+    </h2>
+    <p style="font-size:8.5pt; color:var(--texto-sec); margin-bottom:5mm; line-height:1.6; max-width:170mm;">
+      Em muitos casos, o síndico não deixa de avançar por falta de interesse, mas por receio de escolher um caminho que gere obra, dívida ou questionamento futuro. Segurança aqui significa ser uma solução mais leve de aprovar, mais simples de operar e mais clara de justificar para os condôminos.
+    </p>
+
+    <div class="three-col" style="max-width:178mm; margin-bottom:5mm;">
+      <div class="card">
+        <div class="card-icon">🛡️</div>
+        <div class="card-title">Segurança Operacional</div>
+        <ul class="checklist" style="margin-top:3mm;">
+          <li>Sem placas no telhado</li>
+          <li>Sem obra no condomínio</li>
+          <li>Sem manutenção local</li>
+          <li>Sem impacto na rotina</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="card-icon">💼</div>
+        <div class="card-title">Segurança Financeira</div>
+        <ul class="checklist" style="margin-top:3mm;">
+          <li>Sem taxa de adesão</li>
+          <li>Sem investimento inicial</li>
+          <li>Sem fidelidade contratual</li>
+          <li>Sem comprometer o caixa</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="card-icon">⚖️</div>
+        <div class="card-title">Segurança Regulatória</div>
+        <ul class="checklist" style="margin-top:3mm;">
+          <li>Lei nº 14.300/2022</li>
+          <li>Regulamentado pela ANEEL</li>
+          <li>Sistema SCEE reconhecido</li>
+          <li>Estrutura cooperativista OCB</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="box box-lilas" style="max-width:178mm; margin-bottom:4mm;">
+      <p style="font-family:'Poppins',sans-serif; font-weight:700; font-size:8.5pt; color:var(--roxo); margin-bottom:3mm;">⚖️ Base legal em linguagem simples</p>
+      <p style="font-size:8pt; color:var(--texto-sec); line-height:1.6;">
+        A Lei nº 14.300/2022 instituiu o marco legal da micro e minigeração distribuída e o Sistema de Compensação de Energia Elétrica (SCEE). A ANEEL regulamentou esse marco legal, dando previsibilidade e legitimidade ao modelo dentro do setor elétrico brasileiro. A Sol Invictus opera dentro desse regime regulado, reconhecido e juridicamente enquadrado.
+      </p>
+    </div>
+
+    <div class="impact" style="max-width:178mm;">
+      <p>O condomínio continua com a distribuidora, continua recebendo sua conta normalmente e passa a ver a <em>economia aparecer na fatura</em> por compensação de créditos.</p>
+    </div>
+
+    <p class="highlight" style="margin-top:auto;">Segurança não é complicar a decisão — é torná-la mais clara, leve e justificável para o condomínio.</p>
+
+  </div>
+  <div class="bar-gold"></div>
+  <div class="page-foot">
+    <span class="page-foot-text">Sol Invictus · Guia para Condomínios</span>
+    <span class="page-num">08</span>
+  </div>
+</div>
+
+
+<!-- ============================================================
+     PÁGINA 09 — QUANDO VALE A PENA
+============================================================ -->
+<div class="page" style="background:var(--cinza);">
+  <div class="pad-page flex flex-col flex-1">
+
+    <div class="sec-label sec-label-roxo">Próximo passo</div>
+
+    <h2 style="font-size:15pt; color:var(--roxo); margin-bottom:3mm; max-width:170mm;">
+      Se o condomínio quer reduzir custo sem obra, sem investimento e sem complicação, já vale pedir uma análise.
+    </h2>
+    <p style="font-size:8.5pt; color:var(--texto-sec); margin-bottom:5mm; line-height:1.6; max-width:170mm;">
+      Pedir uma análise não significa assumir compromisso imediato. Significa olhar o caso do condomínio com clareza, usando a fatura real para entender se a proposta faz sentido na prática.
+    </p>
+
+    <div class="two-col" style="max-width:178mm;">
+      <div>
+        <div class="box box-lilas" style="margin-bottom:4mm;">
+          <p style="font-family:'Poppins',sans-serif; font-weight:700; font-size:8.5pt; color:var(--roxo); margin-bottom:3.5mm;">Vale pedir uma análise quando o condomínio:</p>
+          <ul class="checklist">
+            <li>Tem conta de energia relevante nas áreas comuns</li>
+            <li>Quer reduzir custo fixo sem comprometer o caixa</li>
+            <li>Não quer lidar com obra ou laudo estrutural</li>
+            <li>Precisa de proposta fácil de aprovar em assembleia</li>
+            <li>Quer avaliar a economia com base na própria fatura</li>
+            <li>Busca solução simples, digital e regulamentada</li>
+          </ul>
+        </div>
+      </div>
+      <div>
+        <div class="box box-border" style="margin-bottom:4mm;">
+          <p style="font-family:'Poppins',sans-serif; font-weight:700; font-size:8.5pt; color:var(--roxo); margin-bottom:3.5mm;">📋 Para a análise, basta ter em mãos:</p>
+          <ul class="checklist">
+            <li>Última fatura de energia do condomínio</li>
+            <li>Nome do condomínio ou razão social</li>
+            <li>CNPJ e endereço da unidade</li>
+            <li>Dados do síndico ou administradora responsável</li>
+          </ul>
+          <p style="font-size:7pt; color:var(--texto-sec); line-height:1.5; font-style:italic; margin-top:3mm;">Depois disso, um consultor valida a elegibilidade e acompanha a ativação dos créditos.</p>
+        </div>
+
+        <div class="box box-roxo">
+          <p style="font-family:'Poppins',sans-serif; font-weight:700; font-size:8pt; color:#fff; margin-bottom:2mm;">💬 O caminho mais simples:</p>
+          <p style="font-size:7.5pt; color:rgba(255,255,255,.82); line-height:1.55;">Com a fatura em mãos, o caminho mais direto é falar com um consultor pelo WhatsApp e pedir uma análise gratuita.</p>
+        </div>
+      </div>
+    </div>
+
+    <p class="highlight" style="margin-top:auto;">O melhor momento para avaliar não é depois de mais um reajuste. É agora, quando o condomínio já entendeu que esse custo merece atenção.</p>
+
+  </div>
+  <div class="bar-gold"></div>
+  <div class="page-foot">
+    <span class="page-foot-text">Sol Invictus · Guia para Condomínios</span>
+    <span class="page-num">09</span>
+  </div>
+</div>
+
+
+<!-- ============================================================
+     PÁGINA 10 — CTA FINAL
+============================================================ -->
+<div class="page bg-final geo-texture">
+  <div style="padding:14mm 16mm 0; display:flex; flex-direction:column; flex:1;">
+
+    <div class="logo-block" style="margin-bottom:8mm;">
+      <div class="logo-sun">☀️</div>
+      <div>
+        <span class="logo-name">Sol Invictus</span>
+        <span class="logo-sub">Cooperativa de energia solar · Goiânia, GO</span>
+      </div>
+    </div>
+
+    <div class="sec-label sec-label-white" style="margin-bottom:4mm;">Hora de avaliar o seu condomínio</div>
+
+    <h2 style="font-size:18pt; color:#fff; margin-bottom:5mm; max-width:160mm; line-height:1.15;">
+      Fale com um consultor e veja se o seu condomínio pode <span style="color:var(--dourado);">economizar</span> com simplicidade, segurança e sem investimento inicial.
+    </h2>
+
+    <p style="font-size:8.5pt; color:rgba(255,255,255,.72); line-height:1.65; max-width:155mm; margin-bottom:8mm;">
+      Se você chegou até aqui, já entendeu o principal: a conta de energia pode pesar mais do que parece, a solução tradicional nem sempre é a melhor saída, e existe uma forma mais simples de buscar economia para o condomínio — sem placas, sem obra e sem comprometer o caixa. Agora, o passo mais inteligente é olhar o seu caso real.
+    </p>
+
+    <!-- CTAs side by side -->
+    <div style="display:flex; gap:5mm; margin-bottom:6mm; flex-wrap:wrap;">
+      <div style="flex:1; min-width:70mm;">
+        <a href="https://wa.me/5562996866530?text=Olá!%20Sou%20síndico%20e%20li%20o%20guia%20da%20Sol%20Invictus.%20Quero%20saber%20se%20meu%20condomínio%20pode%20reduzir%20a%20conta%20de%20energia."
+           class="btn btn-wpp" style="width:100%; justify-content:center; font-size:9pt; padding:4.5mm 6mm;">
+          <span style="font-size:11pt;">💬</span> Falar com consultor no WhatsApp
+        </a>
+        <p style="font-size:7pt; color:rgba(255,255,255,.5); text-align:center; margin-top:2mm; line-height:1.4;">Análise gratuita · sem compromisso · resposta rápida</p>
+      </div>
+      <div style="flex:1; min-width:70mm;">
+        <a href="https://formlux.freeluxenergia.com.br/?vend=8567"
+           class="btn btn-gold" style="width:100%; justify-content:center; font-size:9pt; padding:4.5mm 6mm;">
+          <span style="font-size:11pt;">📋</span> Preencher o formulário oficial
+        </a>
+        <p style="font-size:7pt; color:rgba(255,255,255,.5); text-align:center; margin-top:2mm; line-height:1.4;">Para quem já quer enviar os dados e avançar</p>
+      </div>
+    </div>
+
+    <!-- Fluxo pós-adesão -->
+    <div style="background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.14); border-radius:5mm; padding:5mm 6mm; max-width:178mm; margin-bottom:auto;">
+      <p style="font-family:'Poppins',sans-serif; font-weight:700; font-size:8pt; color:rgba(255,255,255,.88); margin-bottom:4mm;">Depois do contato, o processo continua simples:</p>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:2.5mm 6mm;">
+        <div style="display:flex; align-items:center; gap:3mm;">
+          <span style="min-width:6mm; height:6mm; background:var(--dourado); color:var(--roxo-deep); border-radius:50%; display:flex; align-items:center; justify-content:center; font-family:'Poppins',sans-serif; font-weight:800; font-size:7pt; flex-shrink:0;">1</span>
+          <p style="font-size:7.5pt; color:rgba(255,255,255,.78); line-height:1.4;">O consultor analisa a unidade do condomínio</p>
+        </div>
+        <div style="display:flex; align-items:center; gap:3mm;">
+          <span style="min-width:6mm; height:6mm; background:var(--dourado); color:var(--roxo-deep); border-radius:50%; display:flex; align-items:center; justify-content:center; font-family:'Poppins',sans-serif; font-weight:800; font-size:7pt; flex-shrink:0;">2</span>
+          <p style="font-size:7.5pt; color:rgba(255,255,255,.78); line-height:1.4;">Confirma elegibilidade e orienta o processo</p>
+        </div>
+        <div style="display:flex; align-items:center; gap:3mm;">
+          <span style="min-width:6mm; height:6mm; background:var(--dourado); color:var(--roxo-deep); border-radius:50%; display:flex; align-items:center; justify-content:center; font-family:'Poppins',sans-serif; font-weight:800; font-size:7pt; flex-shrink:0;">3</span>
+          <p style="font-size:7.5pt; color:rgba(255,255,255,.78); line-height:1.4;">Acompanha até a ativação dos créditos</p>
+        </div>
+        <div style="display:flex; align-items:center; gap:3mm;">
+          <span style="min-width:6mm; height:6mm; background:var(--dourado); color:var(--roxo-deep); border-radius:50%; display:flex; align-items:center; justify-content:center; font-family:'Poppins',sans-serif; font-weight:800; font-size:7pt; flex-shrink:0;">4</span>
+          <p style="font-size:7.5pt; color:rgba(255,255,255,.78); line-height:1.4;">Economia aparece nos próximos ciclos de faturamento</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Trust strip -->
+    <div class="sep-white" style="margin:5mm 0 4mm;"></div>
+    <div class="trust-strip" style="justify-content:flex-start; margin-bottom:5mm;">
+      <span class="trust-item">Sem obra</span>
+      <span class="trust-item">Sem taxa de adesão</span>
+      <span class="trust-item">Sem fidelidade</span>
+      <span class="trust-item">Regulamentado pela ANEEL</span>
+      <span class="trust-item">Lei nº 14.300/2022</span>
+      <span class="trust-item">(62) 99686-6530</span>
+    </div>
+
+  </div>
+  <div class="bar-gold"></div>
+  <div class="page-foot page-foot-dark">
+    <span class="page-foot-text">Sol Invictus · Cooperativa de energia solar · contato@solinvictus.coop.br</span>
+    <span class="page-num">10</span>
+  </div>
+</div>
+
+
+</body>
+</html>
